@@ -1,0 +1,14 @@
+Part C - Explain Without Notes
+
+baseline_main.py:
+
+- cves is list of 5 dicts where each dict has id, cvss, vendor, and kev (true or false) so each cve keep all its fields together.
+- severity(score) checks score and gives "Unknown" when score is None, "None" when 0.0, "Low" for 0.1 to 3.9, "Medium" for 4.0 to 6.9, "High" for 7.0 to 8.9, and "Critical" for 9.0 to 10.0.
+- count_by_vendor(cves) makes empty dict result, loops through cves, and does result.get(vendor, 0) + 1 so if vendor not there it starts from 0 + 1 and if there it adds 1, then gives result back.
+- kev_ids_sorted_by_score(cves, min_score=0.0) filters items where kev is true and cvss is min_score or more (and includes cvss is None when min_score is less than or equal to 0), then sorts them with key=lambda item: item["cvss"] if item["cvss"] is not None else -1 and reverse=True so bigger scores come first and None goes last because -1 (reverse=False makes smaller scores come first), then gives only ids list.
+- main() loops through CVES, sets score_str to x["cvss"] if isinstance(x.get("cvss"), (int, float)) else "N/A", sets kev_str to "KEV" if x["kev"] else "-", and prints f"{x['id']} | {score_str} | {severity(x['cvss'])} | {kev_str}". and that if __name__ == "__main__": is like guard so when we run baseline_main.py direct __name__ becomes "__main__" so main() runs, and when test_baseline_main.py imports baseline_main.py __name__ inside baseline_main.py becomes "baseline_main" so main() gets skipped.
+
+test file:
+
+- imports CVES, count_by_vendor, kev_ids_sorted_by_score, and severity from baseline_main.
+- uses assert inside test functions so it checks severity edges (None, 0.0, 0.1, 3.9, 4.0, 6.9, 7.0, 8.9, 9.0, 10.0), count_by_vendor(CVES), kev_ids_sorted_by_score(CVES), empty lists [], and kev_ids_sorted_by_score(CVES, min_score=5.0).
