@@ -1,4 +1,4 @@
-map_ports = {
+PORT_NAMES = {
     20: "FTP-Data",
     21: "FTP",
     22: "SSH",
@@ -12,3 +12,10 @@ map_ports = {
     443: "HTTPS",
     3306: "MySQL",
 }
+
+
+def map_ports(ports):
+    result = []
+    for port in ports:
+        result.append(PORT_NAMES.get(port, "Unknown"))
+    return result
