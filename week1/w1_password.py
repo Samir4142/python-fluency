@@ -21,7 +21,7 @@ def check_password_weakness(password):
     if not any(char.isdigit() for char in password):
         reason.append("No Digit")
     if not any(char.isupper() for char in password):
-        reason.append("No UpperCase")
+        reason.append("No Uppercase")
     if not any(char in string.punctuation for char in password):
         reason.append("No Symbol")
     if password in COMMON_PASSWORD:

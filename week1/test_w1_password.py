@@ -10,7 +10,7 @@ def test_few_reason():
     assert check_password_weakness("short") == [
         "Under 12",
         "No Digit",
-        "No UpperCase",
+        "No Uppercase",
         "No Symbol",
     ]
 
@@ -23,6 +23,6 @@ def test_empty_password():
     assert check_password_weakness("") == [
         "Under 12",
         "No Digit",
-        "No UpperCase",
+        "No Uppercase",
         "No Symbol",
     ]
